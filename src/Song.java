@@ -28,14 +28,39 @@ public class Song {
 
     public void play()
     {
-        play++;
+        plays++;
     }
 
     public boolean like()
     {
+        if (likes == plays)
+            return false;
 
+        likes++;
+        return true;
     }
 
+    public double likeRate()
+    {
+        if (plays == 0)
+            return 0.0;
+        return (double)likes / plays;
+    }
+
+    public String duration()
+    {
+        if (getSeconds() == 0)
+            return "-:--";
+        int minutes = (getSeconds() / 60);
+        int secs = (getSeconds() % 60);
+        return String.format("%d:%02d", minutes, secs);
+    }
+
+    @Override
+    public String toString()
+    {
+        return getTitle() + " " + getArtist().getName() + " " + duration() + " " + getPlays() + " " + getLikes();
+    }
 
     String getTitle()
     {
