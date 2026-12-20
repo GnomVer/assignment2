@@ -12,5 +12,49 @@ public class Song {
         else
             this.title = title;
 
+        if (artist == null)
+            this.artist = new Artist(null, null, 0);
+        else
+            this.artist = artist;
+
+        if (seconds <= 1 || seconds >= 3600)
+            this.seconds = 0;
+        else
+            this.seconds = seconds;
+
+        this.plays = 0;
+        this.likes = 0;
+    }
+
+    public void play()
+    {
+        play++;
+    }
+
+    public boolean like()
+    {
+
+    }
+
+
+    String getTitle()
+    {
+        return title;
+    }
+    Artist getArtist()
+    {
+        return artist;
+    }
+    int getSeconds()
+    {
+        return seconds;
+    }
+    int getPlays()
+    {
+        return plays;
+    }
+    int getLikes()
+    {
+        return likes;
     }
 }
